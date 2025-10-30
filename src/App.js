@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { ApolloProvider } from "@apollo/client";
+import { client } from "./apollo/client";
+import CatQuery from "./components/CatQuery";
+import StudentQuery from "./components/StudentQuery";
 
 function App() {
+  const [view, setView] = useState("cats");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ApolloProvider client={client}>
+      <div style={{ textAlign: "center", margin: "2rem" }}>
+        <h1>🐾 GraphQL Selector App</h1>
+        <button onClick={() => setView("cats")}>Consultar Razas de Gatos</button>
+        <button onClick={() => setView("students")}>Consultar Estudiantes</button>
+        <hr />
+        {view === "cats" ? <CatQuery /> : <StudentQuery />}
+      </div>
+    </ApolloProvider>
   );
 }
 
